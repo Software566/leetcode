@@ -1,23 +1,24 @@
 class Solution {
     public String removeOuterParentheses(String s) {
-        StringBuilder result = new StringBuilder();
-        int depth = 0;
+        int count = 0;
+     
+        StringBuilder ans = new StringBuilder();
+
         for(char ch : s.toCharArray()){
             if(ch == '('){
-                depth++;
-
-                if(depth > 1){
-                    result.append(ch);
+                if(count > 0){
+                    ans.append(ch);
                 }
+                count++;
+
             }else{
-                depth--;
-                if(depth > 0){
-                    result.append(ch);
+                count--;
+                if(count > 0){
+                    ans.append(ch);
                 }
             }
-           
         }
-        return result.toString();
+        return ans.toString();
         
     }
 }
